@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#070d18;
+ color:#eaf4ff;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ padding:25px 15px;
+}
+h1{color:#39caff;letter-spacing:5px}
+.status{color:#7bdaff;font-size:13px}
+.panel{
+ max-width:500px;
+ margin:25px auto;
+ padding:22px;
+ background:#101d30;
+ border:1px solid #234365;
+ border-radius:18px;
+}
+.orb{
+ width:125px;height:125px;
+ border:3px solid #28caff;
+ border-radius:50%;
+ margin:25px auto;
+ display:grid;
+ place-items:center;
+ font-size:38px;
+ box-shadow:0 0 30px #087bb9;
+}
+button{
+ background:#087bb9;
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:13px 18px;
+ margin:6px;
+ font-weight:bold;
+}
+input{
+ width:95%;
+ padding:14px;
+ border-radius:9px;
+ border:1px solid #315477;
+ background:#07111f;
+ color:white;
+ margin:12px 0;
+}
+#reply{color:#9de5ff;min-height:45px}
+</style>
+</head>
+<body>
+
+<h1>JARVIS</h1>
+<div class="status">PERSONAL AI SYSTEM • PHASE 1</div>
+
+<div class="panel">
+ <div class="orb">J</div>
+ <h2>How can I help you?</h2>
+ <p class="status" id="status">System ready</p>
+
+ <input id="command" placeholder="Type your command here">
+
+ <button onclick="sendCommand()">SEND</button>
+ <button onclick="startVoice()">🎙 SPEAK</button>
+
+ <p id="reply">Waiting for your command...</p>
+</div>
+
+<script>
+function respond(message){
+ const text=message.toLowerCase();
+ let answer="I received your command. More intelligence is coming in the next development phase.";
+
+ if(text.includes("hello") || text.includes("hi")){
+  answer="Hello! JARVIS is online. How may I assist you?";
+ }
+ else if(text.includes("your name")){
+  answer="I am JARVIS, your personal AI assistant.";
+ }
+ else if(text.includes("time")){
+  answer="The current phone time is "+new Date().toLocaleTimeString();
+ }
+ else if(text.includes("date")){
+  answer="Today's date is "+new Date().toLocaleDateString();
+ }
+ else if(text.includes("help")){
+  answer="I can respond to greetings and tell you the date and time. More abilities will be added.";
+ }
+ document.getElementById("reply").innerText=answer;
+ speak(answer);
+}
+
+function sendCommand(){
+ const input=document.getElementById("command");
+ if(!input.value.trim()) return;
+ respond(input.value);
+ input.value="";
+}
+
+function speak(message){
+ if("speechSynthesis" in window){
+  const speech=new SpeechSynthesisUtterance(message);
+  speechSynthesis.speak(speech);
+ }
+}
+
+function startVoice(){
+ const Recognition=window.SpeechRecognition || window.webkitSpeechRecognition;
+ if(!Recognition){
+  document.getElementById("status").innerText="Voice recognition not supported in this browser.";
+  return;
+ }
+ const recognition=new Recognition();
+ recognition.lang="en-US";
+ recognition.onstart=()=>{
+  document.getElementById("status").innerText="Listening...";
+ };
+ recognition.onresult=(event)=>{
+  const command=event.results[0][0].transcript;
+  document.getElementById("command").value=command;
+  respond(command);
+ };
+ recognition.onerror=()=>{
+  document.getElementById("status").innerText="Microphone error. Try again.";
+ };
+ recognition.onend=()=>{
+  document.getElementById("status").innerText="System ready";
+ };
+ recognition.start();
+}
+</script>
+</body>
+</html>
