@@ -1,0 +1,190 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #07111f;
+  color: #eaf4ff;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 600px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #00bfff;
+  color: #07111f;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.topbar h1 {
+  font-size: 24px;
+  letter-spacing: 3px;
+}
+
+.topbar p {
+  color: #8fa8c4;
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.status {
+  margin-left: auto;
+  color: #42e6a4;
+  font-size: 13px;
+}
+
+.hero {
+  text-align: center;
+  padding: 45px 10px 30px;
+}
+
+.orb {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #38e8ff, #0875c9 55%, #10213c 75%);
+  box-shadow: 0 0 25px #00bfff, 0 0 65px #0066aa;
+  display: grid;
+  place-items: center;
+  animation: pulse 3s infinite ease-in-out;
+}
+
+.orb span {
+  width: 85px;
+  height: 85px;
+  border: 2px solid #b9f6ff;
+  border-radius: 50%;
+  box-shadow: inset 0 0 20px #00d5ff;
+}
+
+.hero h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #9bb2ca;
+  font-size: 15px;
+}
+
+.conversation {
+  flex: 1;
+  padding: 15px 0;
+}
+
+.message {
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  line-height: 1.5;
+}
+
+.message.nova {
+  background: #10243b;
+  border: 1px solid #1b4565;
+}
+
+.message b {
+  color: #38dfff;
+  font-size: 13px;
+}
+
+.message p {
+  margin-top: 7px;
+}
+
+.composer {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.composer input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #294967;
+  border-radius: 12px;
+  outline: none;
+  background: #10243b;
+  color: white;
+  font-size: 16px;
+}
+
+.composer input:focus {
+  border-color: #00bfff;
+}
+
+.send-button {
+  padding: 0 18px;
+  border: none;
+  border-radius: 12px;
+  background: #00aeea;
+  color: #07111f;
+  font-weight: bold;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 0;
+  color: #819ab4;
+  font-size: 12px;
+}
+
+.mic-button {
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  background: #00aeea;
+  font-size: 23px;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 380px) {
+  .hero {
+    padding-top: 30px;
+  }
+
+  .orb {
+    width: 125px;
+    height: 125px;
+  }
+}
